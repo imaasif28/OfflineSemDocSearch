@@ -1,4 +1,4 @@
-package com.aasif.offlinesemdocsearc
+package com.aasif.offlinesemdocsearch
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.aasif.offlinesemdocsearc", appContext.packageName)
+        assertEquals("com.aasif.offlinesemdocsearch", appContext.packageName)
     }
 }

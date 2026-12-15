@@ -1,4 +1,4 @@
-package com.aasif.offlinesemdocsearc
+package com.aasif.offlinesemdocsearch
 
 import android.os.Bundle
 import com.google.android.material.snackbar.Snackbar
@@ -13,12 +13,17 @@ import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import android.view.Menu
 import android.view.MenuItem
-import com.aasif.offlinesemdocsearc.databinding.ActivityMainBinding
+import androidx.activity.viewModels
+import com.aasif.offlinesemdocsearch.databinding.ActivityMainBinding
+import com.aasif.offlinesemdocsearch.databinding.DialogAddDocumentBinding
+import com.aasif.offlinesemdocsearch.ui.SearchViewModel
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
+    private val searchViewModel: SearchViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,10 +46,8 @@ class MainActivity : AppCompatActivity() {
         appBarConfiguration = AppBarConfiguration(navController.graph)
         setupActionBarWithNavController(navController, appBarConfiguration)
 
-        binding.fab.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                .setAction("Action", null)
-                .setAnchorView(R.id.fab).show()
+        binding.fab.setOnClickListener {
+            showAddDocumentDialog()
         }
     }
 
@@ -62,6 +65,28 @@ class MainActivity : AppCompatActivity() {
             R.id.action_settings -> true
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    private fun showAddDocumentDialog() {
+        val dialogBinding = DialogAddDocumentBinding.inflate(layoutInflater)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.add_document_title)
+            .setView(dialogBinding.root)
+            .setPositiveButton(R.string.action_index_document) { _, _ ->
+                val title = dialogBinding.editDocTitle.text?.toString().orEmpty()
+                val content = dialogBinding.editDocContent.text?.toString().orEmpty()
+                val tags = dialogBinding.editDocTags.text?.toString().orEmpty()
+                if (title.isNotBlank() && content.isNotBlank()) {
+                    searchViewModel.addDocument(title, content, tags)
+                    Snackbar.make(
+                        binding.root,
+                        "Indexed \"$title\" locally",
+                        Snackbar.LENGTH_SHORT
+                    ).setAnchorView(R.id.fab).show()
+                }
+            }
+            .setNegativeButton(R.string.action_cancel, null)
+            .show()
     }
 
     override fun onSupportNavigateUp(): Boolean {

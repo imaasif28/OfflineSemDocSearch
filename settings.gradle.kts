@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Offline Sem Doc Searc"
+rootProject.name = "Offline Sem Doc Search"
 include(":app")

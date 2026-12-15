@@ -1,4 +1,4 @@
-package com.aasif.offlinesemdocsearc
+package com.aasif.offlinesemdocsearch
 
 import org.junit.Test
 

@@ -1,9 +1,17 @@
 <resources>
-    <string name="app_name">Offline Sem Doc Searc</string>
+    <string name="app_name">Offline Sem Doc Search</string>
     <string name="action_settings">Settings</string>
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
+    <string name="first_fragment_label">Offline Semantic Search</string>
+    <string name="second_fragment_label">Document Details</string>
+    <string name="hint_search_query">Search by meaning (works offline)…</string>
+    <string name="search_empty_prompt">Type a meaning-based query above, e.g. \"working without internet\" or \"fast local vector storage\".</string>
+    <string name="add_document_title">Index Offline Document</string>
+    <string name="hint_doc_title">Document title</string>
+    <string name="hint_doc_content">Document content</string>
+    <string name="hint_doc_tags">Tags (comma-separated, optional)</string>
+    <string name="action_index_document">Index</string>
+    <string name="action_cancel">Cancel</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
 
